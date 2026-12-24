@@ -13,7 +13,13 @@
         content="MSc biomaterials engineer who builds backend and automation systems, tests software, and does laboratory research.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://christianpeter.tech/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://christianpeter.tech/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="Christian Ochenehi Peter: Biomaterials engineer who builds and tests software.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://christianpeter.tech/images/og-card.png">
     <link rel="canonical" href="https://christianpeter.tech/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,9 +39,6 @@
             --accent-strong: #d4ef8b;
             --warm: #e5b978;
             --shadow: rgba(0, 0, 0, .24);
-            --space-2: .75rem;
-            --space-3: 1rem;
-            --space-4: 1.5rem;
             --space-5: 2rem;
             --space-6: 3rem;
             --space-7: 4.5rem;
@@ -58,7 +61,7 @@
             box-sizing: border-box;
         }
 
-        html {
+        html.smooth {
             scroll-behavior: smooth;
         }
 
@@ -92,6 +95,10 @@
             outline-offset: 4px;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         .sr-only {
             position: absolute;
             width: 1px;
@@ -109,6 +116,7 @@
             margin: auto;
         }
 
+        /* ---------- Header ---------- */
         .site-header {
             position: sticky;
             top: 0;
@@ -119,7 +127,7 @@
         }
 
         .nav {
-            min-height: 68px;
+            min-height: 64px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -131,7 +139,8 @@
             text-decoration: none;
             font-family: 'Space Mono', monospace;
             font-weight: 700;
-            letter-spacing: .04em;
+            font-size: .95rem;
+            letter-spacing: .02em;
         }
 
         .nav-links {
@@ -144,9 +153,6 @@
         .nav-links a {
             text-decoration: none;
             color: var(--muted);
-        }
-
-        .nav-links a {
             border-bottom: 2px solid transparent;
             padding: 4px 0;
         }
@@ -172,17 +178,16 @@
             position: relative;
         }
 
-        .hero {
-            padding: 78px 0 58px;
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
-            gap: 48px;
-            align-items: end;
+        h1,
+        h2,
+        h3,
+        h4,
+        p {
+            margin-top: 0;
         }
 
         .eyebrow,
         .kicker,
-        .stat-number,
         .project-index {
             color: var(--accent);
             font: 700 .78rem 'Space Mono', monospace;
@@ -190,91 +195,60 @@
             text-transform: uppercase;
         }
 
-        h1,
-        h2,
-        h3,
-        p {
-            margin-top: 0;
+        /* ---------- Hero ---------- */
+        .hero {
+            padding: 64px 0 44px;
+        }
+
+        .hero .eyebrow {
+            margin-bottom: 14px;
         }
 
         .hero-title {
-            max-width: 15ch;
-            margin-bottom: 20px;
-            font-size: clamp(3rem, 4.7vw, 4.2rem);
-            line-height: .98;
-            letter-spacing: -.055em;
+            margin-bottom: 18px;
+            font-size: clamp(2.1rem, 3.7vw, 2.85rem);
+            line-height: 1.08;
+            letter-spacing: -.04em;
         }
 
-        h1 span {
+        .hero-title span {
             color: var(--accent);
         }
 
         .hero-lede {
-            max-width: 620px;
+            max-width: 700px;
+            margin-bottom: 20px;
             color: var(--muted);
-            font-size: clamp(1.15rem, 1.5vw, 1.3rem);
-            line-height: 1.6;
+            font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+            line-height: 1.55;
         }
 
-        .hero-seeking {
-            max-width: 620px;
-            margin-bottom: 0;
-            padding-left: 12px;
-            border-left: 2px solid var(--accent);
-            color: var(--text);
-            font-size: 1rem;
+        .open-to {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
         }
 
-        .project.flagship {
-            grid-column: 1 / -1;
-            border-top: 3px solid var(--accent);
-        }
-
-        .flagship-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px 32px;
-        }
-
-        .flagship h4 {
-            margin: 18px 0 6px;
-            color: var(--text);
-            font: 700 .78rem 'Space Mono', monospace;
-            letter-spacing: .06em;
+        .open-to-label {
+            margin-right: 4px;
+            color: var(--muted);
+            font: 700 .74rem 'Space Mono', monospace;
+            letter-spacing: .08em;
             text-transform: uppercase;
         }
 
-        .flagship p,
-        .flagship ol,
-        .flagship ul {
-            margin-bottom: 0;
-        }
-
-        .flagship ol li + li,
-        .flagship ul li + li {
-            margin-top: 4px;
-        }
-
-        .flagship .honest {
-            margin-top: 18px;
-            padding: 10px 12px;
-            border-left: 2px solid var(--warm);
-            background: var(--surface-2);
-            color: var(--muted);
-            font-size: .9rem;
-        }
-
-        .hero-aside {
-            border-left: 2px solid var(--warm);
-            padding-left: 22px;
-            color: var(--muted);
-        }
-
-        .hero-aside strong {
-            display: block;
+        .chip {
+            padding: 5px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
             color: var(--text);
-            font-size: 1.1rem;
-            margin-bottom: 8px;
+            font-size: .86rem;
+            line-height: 1.3;
         }
 
         .actions {
@@ -284,26 +258,18 @@
             margin-top: 24px;
         }
 
-        .hero-actions {
-            margin-top: 20px;
-        }
-
-        .hero-contact {
-            display: inline-block;
-            margin-top: 14px;
-            font-size: .92rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
         .button {
             display: inline-block;
             padding: 10px 16px;
             border: 1px solid var(--accent);
             border-radius: 4px;
             text-decoration: none;
+            font: inherit;
             font-weight: 700;
             font-size: .9rem;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease;
         }
 
         .button.primary {
@@ -313,17 +279,23 @@
 
         .button.secondary {
             color: var(--accent);
+            background: transparent;
         }
 
+        .button.secondary:hover {
+            background: color-mix(in srgb, var(--accent) 14%, transparent);
+        }
+
+        /* ---------- Proof strip ---------- */
         .stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             border-top: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
         }
 
         .stat {
-            padding: 24px 18px;
+            padding: 22px 18px;
             border-right: 1px solid var(--line);
         }
 
@@ -334,21 +306,28 @@
         .stat-number {
             display: block;
             color: var(--warm);
-            font-size: clamp(2.35rem, 3.2vw, 3rem);
-            line-height: 1.1;
+            font: 700 clamp(1.9rem, 2.6vw, 2.45rem) 'Space Mono', monospace;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        .stat-number small {
+            font: 700 .5em 'DM Sans', sans-serif;
             letter-spacing: 0;
-            text-transform: none;
         }
 
         .stat-label {
+            display: block;
+            margin-top: 6px;
             color: var(--muted);
-            font-size: 1rem;
+            font-size: .95rem;
             line-height: 1.4;
         }
 
+        /* ---------- Sections ---------- */
         section {
             padding: var(--space-7) 0 0;
-            scroll-margin-top: 88px;
+            scroll-margin-top: 84px;
         }
 
         .section-heading {
@@ -363,64 +342,46 @@
 
         h2 {
             margin-bottom: 0;
-            font-size: clamp(2.25rem, 4vw, 3.5rem);
+            font-size: clamp(2rem, 3.6vw, 3rem);
             line-height: 1.05;
             letter-spacing: -.035em;
         }
 
         .section-heading p {
-            max-width: 520px;
+            flex: 0 1 430px;
             margin-bottom: 0;
             color: var(--muted);
             font-size: .95rem;
-        }
-
-        .track-grid,
-        .project-grid,
-        .experience-grid,
-        .education-grid,
-        .credential-grid {
-            display: grid;
-            gap: 18px;
-        }
-
-        .track-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .track {
-            padding: 28px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-top: 3px solid var(--accent);
-        }
-
-        .track.research {
-            border-top-color: var(--warm);
-        }
-
-        .track h3 {
-            margin: 10px 0 12px;
-            font-size: 1.35rem;
-        }
-
-        .track p,
-        .track ul {
-            color: var(--muted);
         }
 
         ul {
             padding-left: 20px;
         }
 
-        .project-grid {
-            grid-template-columns: repeat(2, 1fr);
+        /* ---------- About ---------- */
+        .about {
+            display: grid;
+            grid-template-columns: minmax(180px, .32fr) 1fr;
+            gap: 40px;
+            align-items: start;
         }
 
+        .about h2 {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+        }
+
+        .about p {
+            max-width: 760px;
+            margin-bottom: 0;
+            font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+            line-height: 1.65;
+        }
+
+        /* ---------- Cards ---------- */
         .project {
             background: var(--surface);
             border: 1px solid var(--line);
-            padding: 24px;
+            padding: 26px;
             box-shadow: 0 14px 30px var(--shadow);
         }
 
@@ -438,7 +399,7 @@
             margin: 0 0 16px;
         }
 
-        .project-points li + li {
+        .project-points li+li {
             margin-top: 6px;
         }
 
@@ -470,21 +431,9 @@
 
         details p,
         details ul {
+            margin: 10px 0 0;
             color: var(--muted);
             font-size: .9rem;
-        }
-
-        .evidence {
-            margin-top: 16px;
-            padding: 10px 12px;
-            border-left: 2px solid var(--warm);
-            background: var(--surface-2);
-            color: var(--muted);
-            font-size: .82rem;
-        }
-
-        .evidence strong {
-            color: var(--text);
         }
 
         .project-actions {
@@ -495,100 +444,378 @@
         }
 
         .project-action {
-            padding: 7px 10px;
-            font-size: .8rem;
+            padding: 7px 11px;
+            font-size: .82rem;
         }
 
-        .evidence-menu {
-            margin-top: 16px;
-            border-top: 0;
-            padding-top: 0;
+        /* ---------- Featured project ---------- */
+        .flagship {
+            border-top: 3px solid var(--accent);
+            padding: 30px;
         }
 
-        .evidence-menu ul {
-            margin: 8px 0 0;
-            padding-left: 18px;
+        .flagship h3 {
+            font-size: clamp(1.45rem, 2.2vw, 1.8rem);
         }
 
-        .evidence-menu a {
-            font-size: .86rem;
+        .flagship .context {
+            font-size: 1.05rem;
+            color: var(--text);
         }
 
-        .experience-grid,
-        .education-grid {
-            grid-template-columns: repeat(2, 1fr);
+        .flagship h4 {
+            margin: 0 0 8px;
+            color: var(--text);
+            font: 700 .78rem 'Space Mono', monospace;
+            letter-spacing: .06em;
+            text-transform: uppercase;
         }
 
-        .entry {
-            padding: 22px 0 22px 20px;
+        .problem {
+            margin-bottom: 22px;
+            color: var(--muted);
+        }
+
+        .problem strong {
+            color: var(--text);
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 22px;
+            margin: 0 0 10px;
+            padding: 0;
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .flow li {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-height: 112px;
+            padding: 12px 12px 14px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+            counter-increment: step;
+        }
+
+        .flow li::before {
+            content: counter(step, decimal-leading-zero);
+            color: var(--accent);
+            font: 700 .7rem 'Space Mono', monospace;
+            letter-spacing: .06em;
+        }
+
+        .flow li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -18px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            clip-path: polygon(0 20%, 55% 20%, 55% 0, 100% 50%, 55% 100%, 55% 80%, 0 80%);
+            transform: translateY(-50%);
+        }
+
+        .flow strong {
+            font-size: .98rem;
+            line-height: 1.25;
+        }
+
+        .flow span {
+            color: var(--muted);
+            font-size: .82rem;
+            line-height: 1.35;
+        }
+
+        .flow li.human {
+            border: 1px dashed var(--warm);
+            background: color-mix(in srgb, var(--warm) 9%, var(--surface));
+        }
+
+        .flow li.human::before {
+            color: var(--warm);
+        }
+
+        .flow-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin: 12px 0 26px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .flow-legend span::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 7px;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            background: color-mix(in srgb, var(--accent) 25%, transparent);
+            vertical-align: -1px;
+        }
+
+        .flow-legend span.legend-human::before {
+            border: 1px dashed var(--warm);
+            background: color-mix(in srgb, var(--warm) 25%, transparent);
+        }
+
+        .flagship-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px 36px;
+        }
+
+        .flagship-grid ul {
+            margin: 0;
+        }
+
+        .flagship-grid li+li {
+            margin-top: 6px;
+        }
+
+        .shots {
+            margin-top: 26px;
+        }
+
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .shot {
+            margin: 0;
+        }
+
+        .shot img,
+        .research-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: var(--surface-2);
+        }
+
+        .shot img {
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: top left;
+        }
+
+        .shot figcaption,
+        .research-figure figcaption {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: .84rem;
+        }
+
+        .honest {
+            margin: 24px 0 0;
+            padding: 10px 12px;
+            border-left: 2px solid var(--warm);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .honest strong {
+            color: var(--text);
+        }
+
+        /* ---------- QA grid ---------- */
+        .qa-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .qa-grid .project {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .qa-grid .tags {
+            margin: 4px 0 16px;
+        }
+
+        .qa-grid .project-actions {
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .result {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-left: 3px solid var(--accent);
+            background: var(--surface-2);
+            color: var(--text);
+            font: 700 .86rem 'Space Mono', monospace;
+            line-height: 1.45;
+        }
+
+        /* ---------- Research ---------- */
+        .key-result {
+            margin: 0 0 18px;
+            padding: 14px 16px;
+            border: 1px solid var(--warm);
+            border-left-width: 4px;
+            border-radius: 4px;
+            background: color-mix(in srgb, var(--warm) 8%, var(--surface));
+        }
+
+        .key-result .kicker {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--warm);
+        }
+
+        .key-result p {
+            margin: 0;
+        }
+
+        .research-figure {
+            max-width: 620px;
+            margin: 0 0 18px;
+        }
+
+        /* ---------- Timeline ---------- */
+        .timeline {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 28px;
+        }
+
+        .timeline-date {
+            padding-top: 4px;
+            color: var(--warm);
+            font: .82rem 'Space Mono', monospace;
+            text-align: right;
+        }
+
+        .timeline-body {
+            position: relative;
+            padding: 0 0 34px 26px;
             border-left: 2px solid var(--line);
         }
 
-        .entry h3 {
-            margin: 6px 0 2px;
+        .timeline-item:last-child .timeline-body {
+            padding-bottom: 0;
         }
 
-        .entry .meta {
-            color: var(--warm);
-            font: .78rem 'Space Mono', monospace;
+        .timeline-body::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: -7px;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            background: var(--bg);
         }
 
-        .entry p {
-            color: var(--muted);
+        .timeline-body h3 {
+            margin: 0 0 2px;
+            font-size: 1.2rem;
+        }
+
+        .timeline-body .where {
             margin-bottom: 0;
+            color: var(--muted);
         }
 
-        .entry ul {
+        .timeline-body ul {
             color: var(--muted);
             margin: 10px 0 0;
         }
 
-        .entry li + li {
+        .timeline-body li+li {
             margin-top: 6px;
         }
 
-        .credential {
-            padding: 24px;
+        /* ---------- Skills ---------- */
+        .skills-group+.skills-group {
+            margin-top: 24px;
+        }
+
+        .skills-group h3 {
+            margin: 0 0 12px;
+            font-size: 1.15rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill {
+            padding: 8px 11px;
             background: var(--surface);
             border: 1px solid var(--line);
-            border-left: 3px solid var(--warm);
-        }
-
-        .credential h3 {
-            margin: 0 0 4px;
-            font-size: 1.22rem;
-        }
-
-        .credential .credential-meta {
             color: var(--muted);
-            margin-bottom: 16px;
+            font-size: .88rem;
         }
 
-        .credential .evidence {
-            margin-top: 0;
+        /* ---------- Education ---------- */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
-        .certificate-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .edu-card {
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--warm);
+        }
+
+        .edu-card .meta {
+            color: var(--warm);
+            font: .78rem 'Space Mono', monospace;
+        }
+
+        .edu-card h3 {
+            margin: 8px 0 8px;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .edu-card p {
+            margin-bottom: 0;
+            color: var(--muted);
+            font-size: .93rem;
+        }
+
+        .edu-card .certificate-link {
             align-self: flex-start;
-            padding: 9px 14px;
-            border: 1px solid var(--accent);
-            border-radius: 4px;
-            color: var(--accent);
-            text-decoration: none;
-            font-size: .85rem;
-            font-weight: 700;
-            transition: background .2s ease, color .2s ease, transform .2s ease;
+            margin-top: auto;
         }
 
-        .certificate-link:hover {
-            background: var(--accent);
-            color: var(--bg);
-            transform: translateY(-1px);
+        .edu-card p+.certificate-link {
+            margin-top: 18px;
         }
 
+        /* ---------- Certificate modal ---------- */
         .certificate-modal {
             position: fixed;
             inset: 0;
@@ -628,29 +855,7 @@
             font: 700 1rem 'Space Mono', monospace;
         }
 
-        .skills-group+.skills-group {
-            margin-top: 24px;
-        }
-
-        .skills-group h3 {
-            margin: 0 0 12px;
-            font-size: 1.15rem;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-        }
-
-        .skill {
-            padding: 8px 11px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            color: var(--muted);
-            font-size: .88rem;
-        }
-
+        /* ---------- Contact and footer ---------- */
         .contact {
             margin: var(--space-7) 0 var(--space-5);
             padding: 38px;
@@ -680,13 +885,13 @@
             font-size: .92rem;
         }
 
-        .contact-details a {
+        .contact-details a,
+        footer a {
             position: relative;
             color: var(--accent);
             font-weight: 600;
             overflow-wrap: anywhere;
             text-decoration: none;
-            text-decoration-line: none;
             transition: color .2s ease;
         }
 
@@ -707,7 +912,6 @@
         .contact-details a:hover,
         footer a:hover {
             color: var(--accent-strong);
-            text-decoration-line: none;
         }
 
         .contact-details a:hover::after,
@@ -726,15 +930,6 @@
             gap: 20px;
         }
 
-        footer a {
-            position: relative;
-            color: var(--accent);
-            font-weight: 600;
-            text-decoration: none;
-            text-decoration-line: none;
-            transition: color .2s ease;
-        }
-
         .reveal {
             opacity: 0;
             transform: translateY(18px);
@@ -746,18 +941,19 @@
             transform: none;
         }
 
-        @media (max-width: 900px) {
-            .hero {
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1000px) {
+            .flow {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .flow li::after {
+                display: none;
+            }
+
+            .education-grid {
                 grid-template-columns: 1fr;
-                gap: 34px;
-            }
-
-            .hero-title {
-                max-width: 20ch;
-            }
-
-            .hero-aside {
-                max-width: 620px;
             }
         }
 
@@ -767,33 +963,61 @@
             }
 
             .nav {
-                min-height: 60px;
-                align-items: center;
+                min-height: 56px;
                 flex-wrap: wrap;
-                padding: 10px 0;
+                gap: 4px 14px;
+                padding: 9px 0;
             }
 
             .nav-links {
                 flex: 1 1 100%;
                 justify-content: flex-start;
-                gap: 8px 14px;
-                font-size: .83rem;
+                gap: 6px 12px;
+                font-size: .84rem;
+            }
+
+            .theme-toggle {
+                margin-left: auto;
+                padding: 4px 9px;
+                white-space: nowrap;
+            }
+
+            .eyebrow-place {
+                display: none;
             }
 
             .hero {
-                padding: 60px 0 48px;
-                display: block;
+                padding: 32px 0 30px;
+            }
+
+            .hero .eyebrow {
+                margin-bottom: 10px;
             }
 
             .hero-title {
-                max-width: 100%;
-                font-size: clamp(3rem, 13vw, 5rem);
-                line-height: .95;
-                letter-spacing: -.045em;
+                font-size: clamp(1.85rem, 8.4vw, 2.4rem);
+                line-height: 1.1;
             }
 
-            .hero-aside {
-                margin-top: 34px;
+            .hero-lede {
+                font-size: 1rem;
+            }
+
+            .open-to-label {
+                flex-basis: 100%;
+            }
+
+            .chip {
+                font-size: .82rem;
+            }
+
+            .actions {
+                gap: 10px;
+            }
+
+            .hero .button {
+                padding: 9px 13px;
+                font-size: .86rem;
             }
 
             .stats {
@@ -801,7 +1025,7 @@
             }
 
             .stat {
-                padding: 20px 14px;
+                padding: 16px 12px;
             }
 
             .stat:nth-child(2) {
@@ -812,21 +1036,30 @@
                 border-bottom: 1px solid var(--line);
             }
 
-            .track-grid,
-            .project-grid,
-            .experience-grid,
-            .education-grid,
-            .credential-grid,
-            .flagship-grid {
-                grid-template-columns: 1fr;
+            .stat-number {
+                font-size: 1.6rem;
+                white-space: normal;
+            }
+
+            .stat-label {
+                font-size: .86rem;
+            }
+
+            .stat-part {
+                display: block;
+            }
+
+            .stat-sep {
+                display: none;
             }
 
             section {
                 padding-top: var(--space-6);
-                scroll-margin-top: 112px;
+                scroll-margin-top: 104px;
             }
 
-            .section-heading {
+            .section-heading,
+            .about {
                 display: block;
             }
 
@@ -834,9 +1067,48 @@
                 margin-top: 10px;
             }
 
+            .about h2 {
+                margin-bottom: 14px;
+            }
+
+            .project,
+            .flagship {
+                padding: 20px;
+            }
+
+            .flow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .flow li {
+                min-height: 0;
+            }
+
+            .flagship-grid,
+            .qa-grid,
+            .shot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-item {
+                display: block;
+            }
+
+            .timeline-date {
+                margin-bottom: 4px;
+                padding: 0 0 0 26px;
+                border-left: 2px solid var(--line);
+                text-align: left;
+            }
+
+            .timeline-body::before {
+                top: -18px;
+            }
+
             .contact {
                 display: block;
-                padding: 26px;
+                padding: 24px;
             }
 
             .contact .actions {
@@ -854,7 +1126,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html {
+            html.smooth {
                 scroll-behavior: auto;
             }
 
@@ -875,186 +1147,195 @@
 
 <body>
     <header class="site-header">
-        <nav class="nav shell" aria-label="Main navigation"><a class="brand" href="#top">COP / portfolio</a>
-            <div class="nav-links"><a href="#software">Software &amp; QA</a><a href="#research">Research</a><a
-                    href="#contact">Contact</a><button class="theme-toggle" type="button" aria-pressed="false">Light
-                    mode</button></div>
+        <nav class="nav shell" aria-label="Main navigation"><a class="brand" href="#top">Christian Ochenehi Peter</a>
+            <div class="nav-links"><a href="#software">Projects</a><a href="#research">Research</a><a
+                    href="#experience">Experience</a><a href="#contact">Contact</a><button class="theme-toggle"
+                    type="button" aria-pressed="false">Light mode</button></div>
         </nav>
     </header>
     <main id="top">
         <div class="shell">
-            <section class="hero">
-                <div>
-                    <div class="eyebrow">Christian Ochenehi Peter / Bucharest, Romania</div>
-                    <h1 class="hero-title">Biomaterials Engineer <span>·</span> Backend &amp; Automation <span>·</span>
-                        Software Testing</h1>
-                    <p class="hero-lede">MSc in Smart Biomaterials (POLITEHNICA Bucharest). I build backend and
-                        automation systems, test software carefully, and bring a scientist's habit of measuring and
-                        documenting everything.</p>
-                    <p class="hero-seeking">Open to laboratory and biomaterials roles, entry-level technical support,
-                        QA and automation roles, and funded PhDs in tissue engineering.</p>
-                    <div class="actions hero-actions" aria-label="Explore portfolio by discipline"><a
-                            class="button primary" href="#software">Software & Quality</a><a
-                            class="button secondary" href="#research">Biomedical Research</a></div><a
-                        class="hero-contact" href="mailto:christianochenehipeter@gmail.com">Email me</a>
-                </div>
-                <aside class="hero-aside"><strong>Two tracks, one working method.</strong>Software work centers
-                    on reliable workflows and verification. Biomedical work centers on preparation, measurement,
-                    characterization, and technical reporting.</aside>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="eyebrow">Christian Ochenehi Peter<span class="eyebrow-place"> / Bucharest, Romania</span></div>
+                <h1 class="hero-title" id="hero-title">Biomaterials engineer who <span>builds and tests
+                        software.</span></h1>
+                <p class="hero-lede">MSc in Smart Biomaterials from POLITEHNICA Bucharest. I build backend and
+                    automation systems, test software carefully, and measure and document everything like a
+                    scientist.</p>
+                <ul class="open-to" aria-label="Open to">
+                    <li class="open-to-label" aria-hidden="true">Open to</li>
+                    <li class="chip">Laboratory &amp; biomaterials roles</li>
+                    <li class="chip">Technical support, QA &amp; automation</li>
+                    <li class="chip">Funded PhD in tissue engineering</li>
+                </ul>
+                <div class="actions"><a class="button primary" href="#software">See my projects</a><a
+                        class="button secondary" href="#research">See my research</a><a class="button secondary"
+                        href="mailto:christianochenehipeter@gmail.com">Email me</a></div>
             </section>
-            <div class="stats" aria-label="Portfolio statistics">
-                <div class="stat"><span class="stat-number">6+</span><span class="stat-label">Portfolio Projects</span>
-                </div>
-                <div class="stat"><span class="stat-number">2</span><span class="stat-label">Professional Tracks</span>
-                </div>
-                <div class="stat"><span class="stat-number">50+</span><span class="stat-label">Documented QA Test
-                        Cases</span></div>
-                <div class="stat"><span class="stat-number">1,000+</span><span class="stat-label">Automated Test
-                        Cases</span></div>
+            <div class="stats" aria-label="Key figures">
+                <div class="stat"><span class="stat-number">9.25/10</span><span class="stat-label">MSc dissertation
+                        grade</span></div>
+                <div class="stat"><span class="stat-number"><span class="stat-part">6<small>&nbsp;sites</small></span><span class="stat-sep"> · </span><span class="stat-part">8<small>&nbsp;countries</small></span></span><span
+                        class="stat-label">Job and PhD openings my system collects daily</span></div>
+                <div class="stat"><span class="stat-number">1,000+</span><span class="stat-label">Automated test cases
+                        (AI Career Agent pytest suite)</span></div>
+                <div class="stat"><span class="stat-number">120+</span><span class="stat-label">Documented QA test
+                        cases in my testing case studies</span></div>
             </div>
-            <section class="reveal" aria-labelledby="overview-title">
-                <div class="section-heading">
-                    <h2 id="overview-title">A practical technical profile</h2>
-                    <p>Backend engineering, software quality, workflow automation, and biomedical research.</p>
-                </div>
-                <div class="track-grid">
-                    <article class="track">
-                        <div class="kicker">Track 01</div>
-                        <h3>Software Quality</h3>
-                        <p>Backend systems and test workflows built around structured data, deterministic processing,
-                            quality gates, and clear documentation.</p>
-                        <ul>
-                            <li>Backend APIs and persistence</li>
-                            <li>Software testing case studies and automation</li>
-                            <li>Workflow design and verification</li>
-                        </ul>
-                    </article>
-                    <article class="track research">
-                        <div class="kicker">Track 02</div>
-                        <h3>Biomedical &amp; Research</h3>
-                        <p>Graduate research and laboratory experience grounded in biomaterial processing, measurement,
-                            characterization, and SOP-led practice.</p>
-                        <ul>
-                            <li>Scaffold preparation and mineralization</li>
-                            <li>SEM and ATR-FTIR documentation</li>
-                            <li>Clinical and molecular laboratory methods</li>
-                        </ul>
-                    </article>
+
+            <section class="reveal" id="about" aria-labelledby="about-title">
+                <div class="about">
+                    <h2 id="about-title">About me</h2>
+                    <p>I studied biochemistry in Nigeria, then worked in a clinical lab and a molecular biology lab,
+                        where I learned to handle samples carefully and record every result. I moved to Bucharest for
+                        an MSc in Smart Biomaterials, where I made and tested scaffolds for bone regeneration.
+                        Alongside that, I completed the 12-month ALX Software Engineering Programme and built my own
+                        job-and-PhD search automation system. In the lab and in code I work the same way: measure,
+                        document and verify.</p>
                 </div>
             </section>
+
             <section class="reveal" id="software" aria-labelledby="software-title">
                 <div class="section-heading">
-                    <h2 id="software-title">Software, Automation &amp; QA</h2>
-                    <p>Backend systems, workflow automation, and independent software testing case studies with
-                        supporting evidence.
-                    </p>
+                    <h2 id="software-title">Featured project</h2>
+                    <p>A personal project I built alone and use every day.</p>
                 </div>
-                <div class="project-grid">
-                    <article class="project flagship" id="ai-job-phd-application-agent">
-                        <span id="ai-career-agent"></span><span id="llm-automation-engine"></span>
-                        <div class="project-index">01 / flagship project · backend &amp; automation</div>
-                        <h3>AI Job &amp; PhD Application Agent</h3>
-                        <p class="context">A system I built that finds job and funded-PhD openings every day, scores
-                            how well each one fits me, and drafts tailored application documents for me to review.</p>
-                        <div class="flagship-grid">
-                            <div>
-                                <h4>The problem</h4>
-                                <p>Searching by hand meant checking a dozen job sites every day and rewriting my CV
-                                    and cover letter for every opening.</p>
-                                <h4>What it does</h4>
-                                <ol>
-                                    <li>Collects new openings from 6 job sites (LinkedIn, Indeed, EURAXESS, EURES,
-                                        eJobs, Hipo) across 8 countries, plus my companion service.</li>
-                                    <li>Cleans them into one format and removes duplicates.</li>
-                                    <li>Filters out anything ineligible, out of date or already seen.</li>
-                                    <li>Has an AI model score each remaining opening. Only scores of 55/100 or more
-                                        continue.</li>
-                                    <li>Drafts a tailored CV and cover letter, plus a research statement for PhD
-                                        positions, in Google Docs for my review.</li>
-                                    <li>Sends me a Telegram notification.</li>
-                                </ol>
-                            </div>
-                            <div>
-                                <h4>What I built</h4>
-                                <ul>
-                                    <li>The n8n workflow (n8n is a visual workflow-automation tool) that runs the
-                                        whole pipeline.</li>
-                                    <li>A PhD Collector in Python and FastAPI that turns each EURAXESS posting (the
-                                        EU's portal for research and PhD positions) into 60+ structured fields.</li>
-                                    <li>A small FastAPI service for LinkedIn and Indeed searches, built on the
-                                        open-source JobSpy library.</li>
-                                    <li>The AI Career Agent, a companion Python service with PostgreSQL that collects
-                                        jobs from 8 sources, backed by a pytest suite of 73 test files with more than
-                                        1,000 test cases.</li>
-                                    <li>AI model fallback pools in OmniRoute (a third-party AI gateway), with a test
-                                        script that picks reliable models, and a self-hosted Docker setup.</li>
-                                </ul>
-                                <h4>Problems I solved</h4>
-                                <ul>
-                                    <li>Moved n8n from the cloud to my own server, because the cloud version's security
-                                        rules blocked calls to my local services.</li>
-                                    <li>Fixed records being attached to the wrong job after workflow branches merged.
-                                    </li>
-                                    <li>Kept runs going when a free AI provider is down, using fallback model pools.
-                                    </li>
-                                </ul>
-                            </div>
+                <article class="project flagship" id="ai-job-phd-application-agent">
+                    <span id="ai-career-agent"></span><span id="llm-automation-engine"></span>
+                    <div class="project-index">01 / backend &amp; automation</div>
+                    <h3>AI Job &amp; PhD Application Agent</h3>
+                    <p class="context">A system I built that finds job and funded-PhD openings every day, scores how
+                        well each one fits me, and drafts tailored application documents for me to review.</p>
+                    <p class="problem"><strong>The problem:</strong> searching by hand meant checking a dozen job sites
+                        every day and rewriting my CV and cover letter for every opening.</p>
+
+                    <ol class="flow" aria-label="How the system works, step by step">
+                        <li><strong>Collect</strong><span>6 sites, 8 countries: LinkedIn, Indeed, EURAXESS, EURES,
+                                eJobs, Hipo</span></li>
+                        <li><strong>Clean &amp; de-duplicate</strong><span>One consistent format, duplicates
+                                removed</span></li>
+                        <li><strong>Filter</strong><span>Drops anything ineligible, out of date or already
+                                seen</span></li>
+                        <li><strong>AI score</strong><span>Only openings scoring 55/100 or more continue</span></li>
+                        <li><strong>Draft documents</strong><span>CV, cover letter, and a research statement for
+                                PhDs, in Google Docs</span></li>
+                        <li class="human"><strong>I review</strong><span>Telegram alert. Nothing is submitted
+                                automatically</span></li>
+                    </ol>
+                    <div class="flow-legend" aria-hidden="true"><span>Steps I built (n8n workflow and my Python
+                            services)</span><span class="legend-human">My own review</span></div>
+
+                    <div class="flagship-grid">
+                        <div>
+                            <h4>What I built</h4>
+                            <ul>
+                                <li>The n8n workflow (n8n is a visual workflow-automation tool) that runs the whole
+                                    pipeline.</li>
+                                <li>A PhD Collector in Python and FastAPI that turns each EURAXESS posting (the EU's
+                                    portal for research and PhD positions) into 60+ structured fields.</li>
+                                <li>A small FastAPI service for LinkedIn and Indeed searches, built on the open-source
+                                    JobSpy library.</li>
+                                <li>The AI Career Agent, a companion Python service with PostgreSQL that collects jobs
+                                    from 8 sources, backed by a pytest suite of 73 test files with more than 1,000 test
+                                    cases.</li>
+                                <li>AI model fallback pools in OmniRoute (a third-party AI gateway), with a test script
+                                    that picks reliable models, and a self-hosted Docker setup.</li>
+                            </ul>
                         </div>
-                        <p class="honest"><strong>Honest limits:</strong> it drafts only and never submits anything. I
-                            have not measured its accuracy yet. It is a personal project, built alone and in daily use.
-                        </p>
-                        <div class="tags"><span class="tag">n8n</span><span class="tag">Python</span><span
-                                class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span
-                                class="tag">SQLModel</span><span class="tag">Alembic</span><span
-                                class="tag">pytest</span><span class="tag">httpx</span><span
-                                class="tag">BeautifulSoup</span><span class="tag">Docker Compose</span><span
-                                class="tag">Ubuntu</span><span class="tag">OmniRoute</span><span class="tag">OpenAI
-                                API</span><span class="tag">Google Sheets / Docs / Drive</span><span
-                                class="tag">Telegram</span></div>
-                        <div class="project-actions"><a class="button primary project-action"
-                                href="https://github.com/chrixsaint/n8n-ai-career-pipeline" target="_blank"
-                                rel="noopener noreferrer">Main repository (start here) ↗</a><a
-                                class="button secondary project-action"
-                                href="https://github.com/chrixsaint/ai-career-agent" target="_blank"
-                                rel="noopener noreferrer">Companion service ↗</a><a
-                                class="button secondary project-action"
-                                href="https://github.com/chrixsaint/llm-automation-engine" target="_blank"
-                                rel="noopener noreferrer">Version 1 ↗</a><a class="button secondary project-action"
-                                href="https://docs.google.com/spreadsheets/d/1wnO10LP83dSBbhbhAGLIVgXzC8YIvorhGMIhrEeY6lo/edit?usp=sharing"
-                                target="_blank" rel="noopener noreferrer">Evidence ↗</a></div>
-                    </article>
+                        <div>
+                            <h4>Problems I solved</h4>
+                            <ul>
+                                <li>Moved n8n from the cloud to my own server, because the cloud version's security
+                                    rules blocked calls to my local services.</li>
+                                <li>Fixed records being attached to the wrong job after workflow branches merged.</li>
+                                <li>Kept runs going when a free AI provider is down, using fallback model pools.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="shots" data-optional-group hidden>
+                        <h4>Screenshots</h4>
+                        <div class="shot-grid">
+                            <figure class="shot" data-optional-image hidden><img src="images/projects/n8n-workflow.png"
+                                    alt="The n8n workflow that runs the AI Job &amp; PhD Application Agent"
+                                    width="1600" height="1000">
+                                <figcaption>The n8n workflow</figcaption>
+                            </figure>
+                            <figure class="shot" data-optional-image hidden><img
+                                    src="images/projects/telegram-summary.png"
+                                    alt="Daily Telegram summary of new openings sent by the system" width="1600"
+                                    height="1000">
+                                <figcaption>Daily Telegram summary</figcaption>
+                            </figure>
+                            <figure class="shot" data-optional-image hidden><img src="images/projects/tracker-sheet.png"
+                                    alt="Google Sheets tracker listing scored job and PhD openings" width="1600"
+                                    height="1000">
+                                <figcaption>Tracker sheet</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <p class="honest"><strong>Honest limits:</strong> it drafts only and never submits anything. I have
+                        not measured its accuracy yet. It is a personal project, built alone and in daily use.</p>
+                    <div class="tags"><span class="tag">n8n</span><span class="tag">Python</span><span
+                            class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span
+                            class="tag">SQLModel</span><span class="tag">Alembic</span><span
+                            class="tag">pytest</span><span class="tag">httpx</span><span
+                            class="tag">BeautifulSoup</span><span class="tag">Docker Compose</span><span
+                            class="tag">Ubuntu</span><span class="tag">OmniRoute</span><span class="tag">OpenAI
+                            API</span><span class="tag">Google Sheets / Docs / Drive</span><span
+                            class="tag">Telegram</span></div>
+                    <div class="project-actions"><a class="button primary project-action"
+                            href="https://github.com/chrixsaint/n8n-ai-career-pipeline" target="_blank"
+                            rel="noopener noreferrer">Main repository (start here) ↗</a><a
+                            class="button secondary project-action" href="https://github.com/chrixsaint/ai-career-agent"
+                            target="_blank" rel="noopener noreferrer">Companion service ↗</a><a
+                            class="button secondary project-action"
+                            href="https://github.com/chrixsaint/llm-automation-engine" target="_blank"
+                            rel="noopener noreferrer">Version 1 ↗</a><a class="button secondary project-action"
+                            href="https://docs.google.com/spreadsheets/d/1wnO10LP83dSBbhbhAGLIVgXzC8YIvorhGMIhrEeY6lo/edit?usp=sharing"
+                            target="_blank" rel="noopener noreferrer">Evidence ↗</a></div>
+                </article>
+            </section>
+
+            <section class="reveal" id="testing" aria-labelledby="testing-title">
+                <div class="section-heading">
+                    <h2 id="testing-title">Software testing case studies</h2>
+                    <p>Independent testing projects, each with its test cases and results published as evidence.</p>
+                </div>
+                <div class="qa-grid">
                     <article class="project" id="shopify-pos-regression-testing">
                         <div class="project-index">02 / mobile testing</div>
                         <h3>Shopify POS Regression Testing</h3>
                         <p class="context">Independent regression and stability testing of an iOS retail application on
                             iPhone and iPad through TestFlight beta access.</p>
-                        <p>Covered permissions, merchandising, carts, discounts, draft orders, cash and card payments,
-                            returns, partial refunds, receipts, and analytics.</p>
+                        <p class="result">59 unique test cases · 236 runs per shift</p>
                         <div class="tags"><span class="tag">iOS</span><span class="tag">Regression</span><span
                                 class="tag">Test design</span><span class="tag">Screen recording</span></div>
                         <details>
-                            <summary>Documented scope</summary>
+                            <summary>Scope and method</summary>
+                            <p>Covered permissions, merchandising, carts, discounts, draft orders, cash and card
+                                payments, returns, partial refunds, receipts, and analytics.</p>
                             <p>59 unique test cases were organized across Merchandising and Orders boards, Store Manager
                                 and Sales Associate roles, 236 total runs per shift, standardized 11-column bug
                                 reporting, surface mapping, user attribution, and priority categories.</p>
                         </details>
-                        <details class="evidence-menu">
-                            <summary>View QA Evidence ↗</summary>
-                            <ul>
-                                <li><a href="https://docs.google.com/document/d/1j2Fmq6K9K6CpScF_gqZARzRvA5hbnuzxZyOXQiI2vbg/edit?tab=t.0#heading=h.3qqphp6kzlp"
-                                        target="_blank" rel="noopener noreferrer">Regression test report ↗</a></li>
-                                <li><a href="https://docs.google.com/document/d/17LyW6ZjVnVlbUiPYbj5E9LUxH6tUDCWLV2Qj6FT559k/edit?tab=t.0"
-                                        target="_blank" rel="noopener noreferrer">Test documentation ↗</a></li>
-                                <li><a href="https://docs.google.com/spreadsheets/d/1ceQbi7B9ZimjaMxkkCGTDcbe9C_RT-t7ER3zHIaG31s/edit?gid=620752932#gid=620752932"
-                                        target="_blank" rel="noopener noreferrer">Evidence spreadsheet ↗</a></li>
-                            </ul>
-                        </details>
+                        <div class="project-actions"><a class="button secondary project-action"
+                                href="https://docs.google.com/document/d/1j2Fmq6K9K6CpScF_gqZARzRvA5hbnuzxZyOXQiI2vbg/edit?tab=t.0#heading=h.3qqphp6kzlp"
+                                target="_blank" rel="noopener noreferrer">View evidence: test report ↗</a><a
+                                class="button secondary project-action"
+                                href="https://docs.google.com/document/d/17LyW6ZjVnVlbUiPYbj5E9LUxH6tUDCWLV2Qj6FT559k/edit?tab=t.0"
+                                target="_blank" rel="noopener noreferrer">Test documentation ↗</a><a
+                                class="button secondary project-action"
+                                href="https://docs.google.com/spreadsheets/d/1ceQbi7B9ZimjaMxkkCGTDcbe9C_RT-t7ER3zHIaG31s/edit?gid=620752932#gid=620752932"
+                                target="_blank" rel="noopener noreferrer">Evidence spreadsheet ↗</a></div>
                     </article>
                     <article class="project" id="reqres-api-testing">
                         <div class="project-index">03 / API testing</div>
                         <h3>Reqres API Testing</h3>
-                        <p class="context">API test design, execution, and documentation for a defined Reqres scope.</p>
-                        <p>Used Postman and Swagger/OpenAPI to document 12 test cases: 9 Pass, 0 Fail, and 3 N/A.</p>
+                        <p class="context">API test design, execution, and documentation for a defined Reqres scope,
+                            using Postman and Swagger/OpenAPI.</p>
+                        <p class="result">12 test cases: 9 pass, 0 fail, 3 N/A</p>
                         <div class="tags"><span class="tag">Postman</span><span class="tag">Swagger/OpenAPI</span><span
                                 class="tag">REST</span></div>
                         <details>
@@ -1064,23 +1345,23 @@
                         </details>
                         <div class="project-actions"><a class="button secondary project-action"
                                 href="https://docs.google.com/spreadsheets/d/1Q260m0U_A6C7Esa3Xs5QK79YvllSZy0ktJ0Dsb0qhRA/edit?gid=586294784#gid=586294784"
-                                target="_blank" rel="noopener noreferrer">View Test Evidence ↗</a></div>
+                                target="_blank" rel="noopener noreferrer">View evidence ↗</a></div>
                     </article>
                     <article class="project" id="registration-workflow-exploratory-testing">
                         <div class="project-index">04 / exploratory testing</div>
                         <h3>Registration Workflow Exploratory Testing</h3>
-                        <p class="context">Independent exploratory software testing case study of a browser-based
-                            registration
-                            workflow.</p>
-                        <p>Applied boundary-value, equivalence-class, state-transition, negative, validation,
-                            accessibility, DOM/source, network, browser comparison, and repeatable browser automation
-                            techniques.</p>
+                        <p class="context">Independent exploratory testing of a browser-based registration workflow.</p>
+                        <p class="result">Found validation gaps, a password exposed in URL parameters and accessibility
+                            issues</p>
                         <div class="tags"><span class="tag">Browser automation</span><span
                                 class="tag">Playwright</span><span class="tag">Cypress</span><span
                                 class="tag">JavaScript</span><span class="tag">DOM inspection</span><span
                                 class="tag">Network verification</span></div>
                         <details>
-                            <summary>Finding themes</summary>
+                            <summary>Techniques and findings</summary>
+                            <p>Applied boundary-value, equivalence-class, state-transition, negative, validation,
+                                accessibility, DOM/source, network, browser comparison, and repeatable browser
+                                automation techniques.</p>
                             <p>Findings included validation and messaging inconsistencies, redirect behavior, password
                                 exposure in URL parameters, required-field and email validation gaps, password mismatch
                                 acceptance, accessibility association, whitespace and long-input handling, repeated
@@ -1089,30 +1370,33 @@
                         </details>
                         <div class="project-actions"><a class="button secondary project-action"
                                 href="https://docs.google.com/spreadsheets/d/1-ZFhzBHHQ_XVgChWloGHB6amwhA6wuSOpj1-qyjINdI/edit?usp=sharing"
-                                target="_blank" rel="noopener noreferrer">View Test Evidence ↗</a></div>
+                                target="_blank" rel="noopener noreferrer">View evidence ↗</a></div>
                     </article>
                     <article class="project" id="orange-hrm-functional-compatibility-testing">
                         <div class="project-index">05 / functional testing</div>
                         <h3>Orange HRM Functional / Compatibility Testing</h3>
                         <p class="context">Structured functional and compatibility testing across authentication,
                             sessions, validation, security scenarios, and browsers.</p>
-                        <p>Covered Chrome, Edge, and Firefox, including negative login, required fields, masking and
-                            case, forgot password, logout, navigation, boundary cases, SQL injection/XSS scenarios,
-                            keyboard accessibility, HTTPS checks, performance checks, and rapid repeated clicks.</p>
+                        <p class="result">50 test cases executed: 50 pass, 0 fail, 0 N/A</p>
                         <div class="tags"><span class="tag">Functional testing</span><span
                                 class="tag">Compatibility</span><span class="tag">Security checks</span><span
                                 class="tag">Accessibility</span></div>
                         <details>
-                            <summary>Execution result</summary>
-                            <p>50 test cases were executed: 50 Pass, 0 Fail, and 0 N/A. No defects were identified
-                                within the documented scope. Demo credentials are not published.</p>
+                            <summary>Scope and result</summary>
+                            <p>Covered Chrome, Edge, and Firefox, including negative login, required fields, masking
+                                and case, forgot password, logout, navigation, boundary cases, SQL injection/XSS
+                                scenarios, keyboard accessibility, HTTPS checks, performance checks, and rapid repeated
+                                clicks.</p>
+                            <p>No defects were identified within the documented scope. Demo credentials are not
+                                published.</p>
                         </details>
                         <div class="project-actions"><a class="button secondary project-action"
                                 href="https://docs.google.com/spreadsheets/d/1OgnIV7xo1r51zDr1lbGu6nfowM3ZqpTGDzv0wpgKKf0/edit?usp=sharing"
-                                target="_blank" rel="noopener noreferrer">View Test Evidence ↗</a></div>
+                                target="_blank" rel="noopener noreferrer">View evidence ↗</a></div>
                     </article>
                 </div>
             </section>
+
             <section class="reveal" id="research" aria-labelledby="research-title">
                 <div class="section-heading">
                     <h2 id="research-title">Biomedical &amp; Research</h2>
@@ -1124,6 +1408,15 @@
                     <h3>Graduate Researcher (Master's Dissertation)</h3>
                     <p class="context">Fabrication and Mineralization of Bacterial Cellulose Scaffolds and Electrospun
                         Cold-Water Fish Gelatin Membranes for Bone Regeneration.</p>
+                    <div class="key-result">
+                        <span class="kicker">Key result</span>
+                        <p>Fish gelatin gained more mass (9.56 ± 2.2% vs 1.32 ± 0.37%), but SEM and ATR-FTIR showed
+                            much more extensive mineral on bacterial cellulose.</p>
+                    </div>
+                    <figure class="research-figure" data-optional-image hidden><img src="images/research/scaffolds.png"
+                            alt="Scaffold samples from my MSc dissertation research on bone regeneration">
+                        <figcaption>Scaffold samples from my dissertation research</figcaption>
+                    </figure>
                     <ul class="project-points">
                         <li>Made and compared two scaffold materials for bone regeneration: bacterial cellulose from
                             kombucha by-products and electrospun cold-water fish gelatin.</li>
@@ -1137,11 +1430,10 @@
                             controls recorded throughout.</li>
                     </ul>
                     <div class="tags"><span class="tag">Bacterial cellulose</span><span class="tag">Fish
-                            gelatin</span><span class="tag">Electrospinning</span><span
-                            class="tag">Calcium phosphate mineralization</span><span class="tag">Glutaraldehyde crosslinking</span>
-                        <span class="tag">Analytical balance</span><span class="tag">SEM</span><span
-                            class="tag">ATR-FTIR</span>
-                    </div>
+                            gelatin</span><span class="tag">Electrospinning</span><span class="tag">Calcium phosphate
+                            mineralization</span><span class="tag">Glutaraldehyde crosslinking</span><span
+                            class="tag">Analytical balance</span><span class="tag">SEM</span><span
+                            class="tag">ATR-FTIR</span></div>
                     <details>
                         <summary>Research documentation</summary>
                         <p>Work included experimental design, measurement, biomaterial processing, SEM and ATR-FTIR
@@ -1151,54 +1443,63 @@
                             mineralization bath, glutaraldehyde (1%) in ethanol as crosslinker, analytical balance,
                             magnetic stirrer, and drying chamber.</p>
                     </details>
-                    <div class="project-actions"><a class="button secondary project-action"
+                    <div class="project-actions"><a class="button primary project-action"
                             href="https://docs.google.com/presentation/d/1L7Hnv5Y0kvwHvuYfwur3jxA4D7FW-nBuV-p7iWbeOYY/edit?usp=sharing"
-                            target="_blank" rel="noopener noreferrer">View Research Presentation ↗</a></div>
+                            target="_blank" rel="noopener noreferrer">View research presentation ↗</a></div>
                 </article>
             </section>
-            <section class="reveal" aria-labelledby="lab-title">
+
+            <section class="reveal" id="experience" aria-labelledby="lab-title">
                 <div class="section-heading">
-                    <h2 id="lab-title">Laboratory Experience</h2>
+                    <h2 id="lab-title">Laboratory experience</h2>
                     <p>Professional laboratory roles that shaped a careful approach to records, procedures, and
                         biosafety.</p>
                 </div>
-                <div class="experience-grid">
-                    <article class="entry">
-                        <div class="meta">March 2022 – February 2023</div>
-                        <h3>Laboratory Assistant</h3>
-                        <p>Akim Police Clinic — Calabar, Nigeria</p>
-                        <ul>
-                            <li>Conducted routine laboratory tests for approximately 20 to 30 patients daily, including
-                                malaria parasite, Widal, packed cell volume (PCV), urinalysis and blood glucose testing.</li>
-                            <li>Collected, labelled and processed blood, urine and stool specimens, and recorded
-                                laboratory results in the laboratory register on the same day.</li>
-                            <li>Assisted with weekly screening of approximately 10 to 15 patients for HIV, hepatitis B
-                                and hepatitis C using rapid diagnostic test kits.</li>
-                            <li>Monitored reagent and test kit inventory for a four-person laboratory team, identifying
-                                low-stock items and reporting replenishment needs.</li>
-                        </ul>
-                    </article>
-                    <article class="entry">
-                        <div class="meta">July 2019 – December 2019</div>
-                        <h3>Molecular Biology Laboratory Assistant</h3>
-                        <p>LUTH Chevron Molecular Biology Laboratory — Lagos, Nigeria</p>
-                        <ul>
-                            <li>Extracted DNA and RNA from approximately 20 to 40 blood and swab samples weekly for
-                                ongoing molecular biology research projects.</li>
-                            <li>Prepared polymerase chain reaction (PCR) reactions, including master mix preparation,
-                                and analysed amplification products using agarose gel electrophoresis.</li>
-                            <li>Logged, labelled and stored more than 300 biological samples at minus 20 degrees Celsius
-                                and minus 80 degrees Celsius, maintaining records to support sample traceability.</li>
-                            <li>Supported two to three postgraduate students and researchers with laboratory bench work,
-                                buffer preparation and experimental record-keeping.</li>
-                        </ul>
-                    </article>
-                </div>
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <div class="timeline-date">Mar 2022 – Feb 2023</div>
+                        <div class="timeline-body">
+                            <h3>Laboratory Assistant</h3>
+                            <p class="where">Akim Police Clinic, Calabar, Nigeria</p>
+                            <ul>
+                                <li>Conducted routine laboratory tests for approximately 20 to 30 patients daily,
+                                    including malaria parasite, Widal, packed cell volume (PCV), urinalysis and blood
+                                    glucose testing.</li>
+                                <li>Collected, labelled and processed blood, urine and stool specimens, and recorded
+                                    laboratory results in the laboratory register on the same day.</li>
+                                <li>Assisted with weekly screening of approximately 10 to 15 patients for HIV, hepatitis
+                                    B and hepatitis C using rapid diagnostic test kits.</li>
+                                <li>Monitored reagent and test kit inventory for a four-person laboratory team,
+                                    identifying low-stock items and reporting replenishment needs.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-date">Jul 2019 – Dec 2019</div>
+                        <div class="timeline-body">
+                            <h3>Molecular Biology Laboratory Assistant</h3>
+                            <p class="where">LUTH Chevron Molecular Biology Laboratory, Lagos, Nigeria</p>
+                            <ul>
+                                <li>Extracted DNA and RNA from approximately 20 to 40 blood and swab samples weekly for
+                                    ongoing molecular biology research projects.</li>
+                                <li>Prepared polymerase chain reaction (PCR) reactions, including master mix
+                                    preparation, and analysed amplification products using agarose gel
+                                    electrophoresis.</li>
+                                <li>Logged, labelled and stored more than 300 biological samples at minus 20 degrees
+                                    Celsius and minus 80 degrees Celsius, maintaining records to support sample
+                                    traceability.</li>
+                                <li>Supported two to three postgraduate students and researchers with laboratory bench
+                                    work, buffer preparation and experimental record-keeping.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
             </section>
-            <section class="reveal" aria-labelledby="skills-title">
+
+            <section class="reveal" id="skills" aria-labelledby="skills-title">
                 <div class="section-heading">
                     <h2 id="skills-title">Skills</h2>
-                    <p>Tools and methods used across the two tracks.</p>
+                    <p>Tools and methods I use in code and in the lab.</p>
                 </div>
                 <div class="skills-group">
                     <h3>Backend and data</h3>
@@ -1225,62 +1526,43 @@
                 </div>
                 <div class="skills-group">
                     <h3>Laboratory and biomaterials</h3>
-                    <div class="skills"><span class="skill">Biomaterials research</span><span class="skill">Scaffold
-                            preparation</span><span class="skill">Bacterial cellulose</span><span class="skill">Fish
-                            gelatin</span><span class="skill">Electrospinning</span><span class="skill">Glutaraldehyde
-                            crosslinking</span><span class="skill">Mineralization</span><span class="skill">Gravimetric
-                            measurement</span><span class="skill">SEM</span><span class="skill">ATR-FTIR</span><span
-                            class="skill">Experimental design</span><span class="skill">Technical/scientific
-                            reporting</span><span class="skill">Laboratory methods</span><span class="skill">SOP
-                            adherence</span><span class="skill">Biosafety</span><span class="skill">GLP practices</span>
-                    </div>
+                    <div class="skills"><span class="skill">Scaffold preparation</span><span
+                            class="skill">Electrospinning</span><span class="skill">Mineralization</span><span
+                            class="skill">Gravimetric measurement</span><span class="skill">SEM</span><span
+                            class="skill">ATR-FTIR</span><span class="skill">Experimental design</span><span
+                            class="skill">SOP adherence</span><span class="skill">GLP practices</span><span
+                            class="skill">Biosafety</span></div>
                 </div>
             </section>
-            <section class="reveal" aria-labelledby="education-title">
+
+            <section class="reveal" id="education" aria-labelledby="education-title">
                 <div class="section-heading">
-                    <h2 id="education-title">Education</h2>
+                    <h2 id="education-title">Education and certificate</h2>
                     <p>Formal study across biomaterials engineering, biochemistry, and back-end software engineering.
                     </p>
                 </div>
                 <div class="education-grid">
-                    <article class="entry">
+                    <article class="edu-card">
                         <div class="meta">October 2024 – June 2026</div>
                         <h3>MSc, Applied Engineering Sciences: Smart Biomaterials and Applications</h3>
                         <p>National University of Science and Technology POLITEHNICA Bucharest (Faculty of Medical
                             Engineering)<br>Overall 8.61/10 · Dissertation 9.25/10 · Taught in English</p>
                     </article>
-                    <article class="entry">
+                    <article class="edu-card">
                         <div class="meta">Completed August 2024</div>
                         <h3>ALX Software Engineering Programme</h3>
-                        <p>12-month programme, Back-end specialisation</p>
+                        <p>12-month programme, Back-end specialisation<br>Certificate issued September 2024</p>
+                        <button class="button secondary project-action certificate-link" type="button"
+                            aria-haspopup="dialog">View certificate ↗</button>
                     </article>
-                    <article class="entry">
+                    <article class="edu-card">
                         <div class="meta">October 2016 – September 2021</div>
                         <h3>BSc, Biochemistry</h3>
                         <p>Federal University of Lafia, Nigeria<br>Taught in English</p>
                     </article>
                 </div>
             </section>
-            <section class="reveal" aria-labelledby="credentials-title">
-                <div class="section-heading">
-                    <h2 id="credentials-title">Certifications</h2>
-                    <p>Professional credentials and certificates supporting my technical training.</p>
-                </div>
-                <div class="credential-grid">
-                    <article class="credential">
-                        <h3>ALX Software Engineering Programme</h3>
-                        <p class="credential-meta">12-month programme, Back-end specialisation<br>Completed August
-                            2024 · Certificate issued September 2024</p>
 
-                        <div class="evidence">
-                            <strong>Certificate of Completion</strong>
-                            <button class="certificate-link" type="button" aria-haspopup="dialog">
-                                View certificate ↗
-                            </button>
-                        </div>
-                    </article>
-                </div>
-            </section>
             <section class="contact reveal" id="contact" aria-labelledby="contact-title">
                 <div>
                     <h2 id="contact-title">Contact</h2>
@@ -1316,13 +1598,36 @@
         function setTheme(theme) { const light = theme === 'light'; document.body.classList.toggle('light', light); themeButton.textContent = light ? 'Dark mode' : 'Light mode'; themeButton.setAttribute('aria-pressed', String(light)); localStorage.setItem('theme', theme); }
         themeButton.addEventListener('click', () => setTheme(document.body.classList.contains('light') ? 'dark' : 'light'));
         setTheme(localStorage.getItem('theme') || 'dark');
-        const revealObserver = new IntersectionObserver((entries, observer) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.12 });
+
+        // Optional images: a slot stays hidden unless its file loads, so a missing file never shows as broken.
+        function revealOptional(figure) {
+            figure.hidden = false;
+            const group = figure.closest('[data-optional-group]');
+            if (group) group.hidden = false;
+        }
+        document.querySelectorAll('[data-optional-image]').forEach(figure => {
+            const img = figure.querySelector('img');
+            if (img.complete && img.naturalWidth > 0) revealOptional(figure);
+            else img.addEventListener('load', () => revealOptional(figure), { once: true });
+        });
+
+        // Links such as christianpeter.tech/#research: web fonts load after the first jump and shift the layout,
+        // so jump to the target again once they are ready.
+        // Smooth scrolling is switched on only after that, so it cannot animate towards a stale position.
+        window.addEventListener('load', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+            const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target) target.scrollIntoView({ block: 'start' });
+            document.documentElement.classList.add('smooth');
+        }), { once: true });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.08 });
         document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
         const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-        const setActiveSection = (id) => sectionLinks.forEach(link => { const active = link.getAttribute('href') === `#${id}`; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-        document.querySelectorAll('a[href="#software"], a[href="#research"]').forEach(link => link.addEventListener('click', () => setActiveSection(link.getAttribute('href').slice(1))));
+        const setActiveSection = (id) => sectionLinks.forEach(link => { const active = link.getAttribute('href') === `#${id}`; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
+        document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => setActiveSection(link.getAttribute('href').slice(1))));
         const sectionObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) setActiveSection(entry.target.id); }); }, { rootMargin: '-25% 0px -65% 0px' });
         sectionLinks.forEach(link => { const section = document.querySelector(link.getAttribute('href')); if (section) sectionObserver.observe(section); });
+
         const certificateModal = document.querySelector('.certificate-modal');
         const certificateOpenButton = document.querySelector('.certificate-link');
         const certificateCloseButton = document.querySelector('.certificate-modal-close');
