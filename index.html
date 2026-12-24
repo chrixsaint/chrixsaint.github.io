@@ -588,12 +588,25 @@
 
         .shot-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: 18px;
         }
 
         .shot {
             margin: 0;
+        }
+
+        .shot.wide {
+            grid-column: 1 / -1;
+        }
+
+        .shot a {
+            display: block;
+        }
+
+        .shot a:hover img {
+            border-color: var(--accent);
         }
 
         .shot img,
@@ -604,12 +617,6 @@
             border: 1px solid var(--line);
             border-radius: 4px;
             background: var(--surface-2);
-        }
-
-        .shot img {
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            object-position: top left;
         }
 
         .shot figcaption,
@@ -1256,21 +1263,26 @@
                     <div class="shots" data-optional-group hidden>
                         <h4>Screenshots</h4>
                         <div class="shot-grid">
-                            <figure class="shot" data-optional-image hidden><img src="images/projects/n8n-workflow.png"
-                                    alt="The n8n workflow that runs the AI Job &amp; PhD Application Agent"
-                                    width="1600" height="1000">
-                                <figcaption>The n8n workflow</figcaption>
+                            <figure class="shot wide" data-optional-image hidden><a
+                                    href="images/projects/n8n-workflowsetup.png" target="_blank"
+                                    rel="noopener"><img src="images/projects/n8n-workflowsetup.png"
+                                        alt="Part of the n8n workflow: job collection, translation, eligibility and freshness filters, and Seen Memory checks"
+                                        width="1637" height="528"></a>
+                                <figcaption>The n8n workflow (part of it): collection, filters and Seen Memory.
+                                    Click to enlarge.</figcaption>
                             </figure>
-                            <figure class="shot" data-optional-image hidden><img
-                                    src="images/projects/telegram-summary.png"
-                                    alt="Daily Telegram summary of new openings sent by the system" width="1600"
-                                    height="1000">
-                                <figcaption>Daily Telegram summary</figcaption>
+                            <figure class="shot" data-optional-image hidden><a
+                                    href="images/projects/telegram-summary.png" target="_blank" rel="noopener"><img
+                                        src="images/projects/telegram-summary.png"
+                                        alt="Telegram message from the system's bot announcing a job match scored 72 out of 100, with the drafted CV attached"
+                                        width="1436" height="907"></a>
+                                <figcaption>Telegram job-match alert, with the drafted CV attached</figcaption>
                             </figure>
-                            <figure class="shot" data-optional-image hidden><img src="images/projects/tracker-sheet.png"
-                                    alt="Google Sheets tracker listing scored job and PhD openings" width="1600"
-                                    height="1000">
-                                <figcaption>Tracker sheet</figcaption>
+                            <figure class="shot" data-optional-image hidden><a href="images/projects/tracker-sheet.png"
+                                    target="_blank" rel="noopener"><img src="images/projects/tracker-sheet.png"
+                                        alt="Google Sheets tracker columns with one example row; the job details are blurred"
+                                        width="1113" height="244"></a>
+                                <figcaption>Tracker sheet (job details blurred)</figcaption>
                             </figure>
                         </div>
                     </div>
