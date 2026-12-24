@@ -4,17 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Christian Ocheneni Peter | Backend Developer, Biomedical Engineer, Software Quality</title>
+    <title>Christian Ochenehi Peter | Biomaterials Engineer, Backend &amp; Automation, Software Testing</title>
     <meta name="description"
-        content="Portfolio of Christian Ocheneni Peter, a backend developer, biomedical engineer, and software quality practitioner in Bucharest, Romania.">
+        content="Portfolio of Christian Ochenehi Peter, an MSc biomaterials engineer in Bucharest, Romania, who builds backend and automation systems and tests software.">
     <meta property="og:title"
-        content="Christian Ocheneni Peter | Backend Developer, Biomedical Engineer, Software Quality">
+        content="Christian Ochenehi Peter | Biomaterials Engineer, Backend &amp; Automation, Software Testing">
     <meta property="og:description"
-        content="Backend systems, software quality, workflow design, and biomedical engineering research.">
+        content="MSc biomaterials engineer who builds backend and automation systems, tests software, and does laboratory research.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://chrixsaint.github.io/">
+    <meta property="og:url" content="https://christianpeter.tech/">
     <meta name="twitter:card" content="summary">
-    <link rel="canonical" href="https://chrixsaint.github.io/">
+    <link rel="canonical" href="https://christianpeter.tech/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +214,54 @@
             color: var(--muted);
             font-size: clamp(1.15rem, 1.5vw, 1.3rem);
             line-height: 1.6;
+        }
+
+        .hero-seeking {
+            max-width: 620px;
+            margin-bottom: 0;
+            padding-left: 12px;
+            border-left: 2px solid var(--accent);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .project.flagship {
+            grid-column: 1 / -1;
+            border-top: 3px solid var(--accent);
+        }
+
+        .flagship-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 32px;
+        }
+
+        .flagship h4 {
+            margin: 18px 0 6px;
+            color: var(--text);
+            font: 700 .78rem 'Space Mono', monospace;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .flagship p,
+        .flagship ol,
+        .flagship ul {
+            margin-bottom: 0;
+        }
+
+        .flagship ol li + li,
+        .flagship ul li + li {
+            margin-top: 4px;
+        }
+
+        .flagship .honest {
+            margin-top: 18px;
+            padding: 10px 12px;
+            border-left: 2px solid var(--warm);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: .9rem;
         }
 
         .hero-aside {
@@ -768,7 +816,8 @@
             .project-grid,
             .experience-grid,
             .education-grid,
-            .credential-grid {
+            .credential-grid,
+            .flagship-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -836,12 +885,14 @@
         <div class="shell">
             <section class="hero">
                 <div>
-                    <div class="eyebrow">Christian Ocheneni Peter / Bucharest, Romania</div>
-                    <h1 class="hero-title">Backend Developer <span>·</span> Biomedical Engineer <span>·</span>
-                        Software Quality</h1>
-                    <p class="hero-lede">I build backend systems and automation workflows, combining my background in
-                        biomedical engineering with practical experience in software quality. I approach software and
-                        biomedical work through structured problem solving, validation, and careful analysis.</p>
+                    <div class="eyebrow">Christian Ochenehi Peter / Bucharest, Romania</div>
+                    <h1 class="hero-title">Biomaterials Engineer <span>·</span> Backend &amp; Automation <span>·</span>
+                        Software Testing</h1>
+                    <p class="hero-lede">MSc in Smart Biomaterials (POLITEHNICA Bucharest). I build backend and
+                        automation systems, test software carefully, and bring a scientist's habit of measuring and
+                        documenting everything.</p>
+                    <p class="hero-seeking">Open to laboratory and biomaterials roles, entry-level technical support,
+                        QA and automation roles, and funded PhDs in tissue engineering.</p>
                     <div class="actions hero-actions" aria-label="Explore portfolio by discipline"><a
                             class="button primary" href="#software">Software & Quality</a><a
                             class="button secondary" href="#research">Biomedical Research</a></div><a
@@ -893,57 +944,87 @@
             </section>
             <section class="reveal" id="software" aria-labelledby="software-title">
                 <div class="section-heading">
-                    <h2 id="software-title">Software Quality</h2>
+                    <h2 id="software-title">Software, Automation &amp; QA</h2>
                     <p>Backend systems, workflow automation, and independent software testing case studies with
                         supporting evidence.
                     </p>
                 </div>
                 <div class="project-grid">
-                    <article class="project" id="ai-career-agent">
-                        <div class="project-index">01 / backend</div>
-                        <h3>AI Career Agent</h3>
-                        <p class="context">A backend workflow for turning structured job information into traceable
-                            application materials.</p>
-                        <p>Implemented ingestion, normalization, persistence, workflow-state processing, API endpoints,
-                            CLI tools, project-state logs, and evidence-grounded document generation.</p>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span
-                                class="tag">PostgreSQL</span><span class="tag">SQLModel</span><span
-                                class="tag">Alembic</span><span class="tag">pytest</span><span
-                                class="tag">Pydantic</span><span class="tag">Ruff</span><span class="tag">CLI</span>
+                    <article class="project flagship" id="ai-job-phd-application-agent">
+                        <span id="ai-career-agent"></span><span id="llm-automation-engine"></span>
+                        <div class="project-index">01 / flagship project · backend &amp; automation</div>
+                        <h3>AI Job &amp; PhD Application Agent</h3>
+                        <p class="context">A system I built that finds job and funded-PhD openings every day, scores
+                            how well each one fits me, and drafts tailored application documents for me to review.</p>
+                        <div class="flagship-grid">
+                            <div>
+                                <h4>The problem</h4>
+                                <p>Searching by hand meant checking a dozen job sites every day and rewriting my CV
+                                    and cover letter for every opening.</p>
+                                <h4>What it does</h4>
+                                <ol>
+                                    <li>Collects new openings from 6 job sites (LinkedIn, Indeed, EURAXESS, EURES,
+                                        eJobs, Hipo) across 8 countries, plus my companion service.</li>
+                                    <li>Cleans them into one format and removes duplicates.</li>
+                                    <li>Filters out anything ineligible, out of date or already seen.</li>
+                                    <li>Has an AI model score each remaining opening. Only scores of 55/100 or more
+                                        continue.</li>
+                                    <li>Drafts a tailored CV and cover letter, plus a research statement for PhD
+                                        positions, in Google Docs for my review.</li>
+                                    <li>Sends me a Telegram notification.</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <h4>What I built</h4>
+                                <ul>
+                                    <li>The n8n workflow (n8n is a visual workflow-automation tool) that runs the
+                                        whole pipeline.</li>
+                                    <li>A PhD Collector in Python and FastAPI that turns each EURAXESS posting (the
+                                        EU's portal for research and PhD positions) into 60+ structured fields.</li>
+                                    <li>A small FastAPI service for LinkedIn and Indeed searches, built on the
+                                        open-source JobSpy library.</li>
+                                    <li>The AI Career Agent, a companion Python service with PostgreSQL that collects
+                                        jobs from 8 sources, backed by a pytest suite of 73 test files with more than
+                                        1,000 test cases.</li>
+                                    <li>AI model fallback pools in OmniRoute (a third-party AI gateway), with a test
+                                        script that picks reliable models, and a self-hosted Docker setup.</li>
+                                </ul>
+                                <h4>Problems I solved</h4>
+                                <ul>
+                                    <li>Moved n8n from the cloud to my own server, because the cloud version's security
+                                        rules blocked calls to my local services.</li>
+                                    <li>Fixed records being attached to the wrong job after workflow branches merged.
+                                    </li>
+                                    <li>Kept runs going when a free AI provider is down, using fallback model pools.
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
-                        <details>
-                            <summary>Approach and notes</summary>
-                            <p>Verification controls and quality gates were used to keep processing deterministic.
-                                Broader work includes more than 1,000 automated pytest test cases, with workflow fixes
-                                involving item-linking and URL collisions.</p>
-                        </details>
-                        <div class="project-actions"><a class="button secondary project-action"
+                        <p class="honest"><strong>Honest limits:</strong> it drafts only and never submits anything. I
+                            have not measured its accuracy yet. It is a personal project, built alone and in daily use.
+                        </p>
+                        <div class="tags"><span class="tag">n8n</span><span class="tag">Python</span><span
+                                class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span
+                                class="tag">SQLModel</span><span class="tag">Alembic</span><span
+                                class="tag">pytest</span><span class="tag">httpx</span><span
+                                class="tag">BeautifulSoup</span><span class="tag">Docker Compose</span><span
+                                class="tag">Ubuntu</span><span class="tag">OmniRoute</span><span class="tag">OpenAI
+                                API</span><span class="tag">Google Sheets / Docs / Drive</span><span
+                                class="tag">Telegram</span></div>
+                        <div class="project-actions"><a class="button primary project-action"
+                                href="https://github.com/chrixsaint/n8n-ai-career-pipeline" target="_blank"
+                                rel="noopener noreferrer">Main repository (start here) ↗</a><a
+                                class="button secondary project-action"
                                 href="https://github.com/chrixsaint/ai-career-agent" target="_blank"
-                                rel="noopener noreferrer">View GitHub ↗</a></div>
-                    </article>
-                    <article class="project" id="llm-automation-engine">
-                        <div class="project-index">02 / automation</div>
-                        <h3>LLM Automation Engine</h3>
-                        <p class="context">A workflow for collecting and preparing job applications across multiple
-                            sources.</p>
-                        <p>Built collection, normalization, filtering, deduplication, LLM matching, tailored CV and
-                            cover-letter generation, storage, and notifications across 5 sources and 8 countries.</p>
-                        <div class="tags"><span class="tag">n8n</span><span class="tag">LLM automation</span><span
-                                class="tag">Apify</span><span class="tag">Google Drive</span><span class="tag">Google
-                                Sheets</span><span class="tag">Telegram</span></div>
-                        <details>
-                            <summary>Workflow shape</summary>
-                            <p>Jobs move through collection, normalization, matching, document generation, storage, and
-                                notification stages. No application outcomes or employer relationships are claimed.</p>
-                        </details>
-                        <div class="project-actions"><a class="button secondary project-action"
+                                rel="noopener noreferrer">Companion service ↗</a><a
+                                class="button secondary project-action"
                                 href="https://github.com/chrixsaint/llm-automation-engine" target="_blank"
-                                rel="noopener noreferrer">GitHub ↗</a><a class="button secondary project-action"
+                                rel="noopener noreferrer">Version 1 ↗</a><a class="button secondary project-action"
                                 href="https://docs.google.com/spreadsheets/d/1wnO10LP83dSBbhbhAGLIVgXzC8YIvorhGMIhrEeY6lo/edit?usp=sharing"
                                 target="_blank" rel="noopener noreferrer">Evidence ↗</a></div>
                     </article>
                     <article class="project" id="shopify-pos-regression-testing">
-                        <div class="project-index">03 / mobile testing</div>
+                        <div class="project-index">02 / mobile testing</div>
                         <h3>Shopify POS Regression Testing</h3>
                         <p class="context">Independent regression and stability testing of an iOS retail application on
                             iPhone and iPad through TestFlight beta access.</p>
@@ -970,7 +1051,7 @@
                         </details>
                     </article>
                     <article class="project" id="reqres-api-testing">
-                        <div class="project-index">04 / API testing</div>
+                        <div class="project-index">03 / API testing</div>
                         <h3>Reqres API Testing</h3>
                         <p class="context">API test design, execution, and documentation for a defined Reqres scope.</p>
                         <p>Used Postman and Swagger/OpenAPI to document 12 test cases: 9 Pass, 0 Fail, and 3 N/A.</p>
@@ -986,7 +1067,7 @@
                                 target="_blank" rel="noopener noreferrer">View Test Evidence ↗</a></div>
                     </article>
                     <article class="project" id="registration-workflow-exploratory-testing">
-                        <div class="project-index">05 / exploratory testing</div>
+                        <div class="project-index">04 / exploratory testing</div>
                         <h3>Registration Workflow Exploratory Testing</h3>
                         <p class="context">Independent exploratory software testing case study of a browser-based
                             registration
@@ -1011,7 +1092,7 @@
                                 target="_blank" rel="noopener noreferrer">View Test Evidence ↗</a></div>
                     </article>
                     <article class="project" id="orange-hrm-functional-compatibility-testing">
-                        <div class="project-index">06 / functional testing</div>
+                        <div class="project-index">05 / functional testing</div>
                         <h3>Orange HRM Functional / Compatibility Testing</h3>
                         <p class="context">Structured functional and compatibility testing across authentication,
                             sessions, validation, security scenarios, and browsers.</p>
@@ -1050,14 +1131,14 @@
                             1% glutaraldehyde so they stayed intact during mineralization.</li>
                         <li>Mineralized both materials through 5 alternating calcium and phosphate cycles at 37 °C,
                             recording mass gains of 9.56 ± 2.2% for fish gelatin and 1.32 ± 0.37% for cellulose.</li>
-                        <li>Used SEM and ATR-FTIR to compare samples before and after treatment, finding clear
-                            phosphate bands on cellulose but only weak evidence on fish gelatin.</li>
+                        <li>Compared samples before and after treatment using SEM images and ATR-FTIR spectra, finding
+                            clear phosphate bands on cellulose but only weak evidence on fish gelatin.</li>
                         <li>Wrote four technical reports and a dissertation, graded 9.25/10, with labelled samples and
                             controls recorded throughout.</li>
                     </ul>
                     <div class="tags"><span class="tag">Bacterial cellulose</span><span class="tag">Fish
                             gelatin</span><span class="tag">Electrospinning</span><span
-                            class="tag">Mineralizer</span><span class="tag">Crosslinker</span>
+                            class="tag">Calcium phosphate mineralization</span><span class="tag">Glutaraldehyde crosslinking</span>
                         <span class="tag">Analytical balance</span><span class="tag">SEM</span><span
                             class="tag">ATR-FTIR</span>
                     </div>
@@ -1120,21 +1201,30 @@
                     <p>Tools and methods used across the two tracks.</p>
                 </div>
                 <div class="skills-group">
-                    <h3>Software Quality</h3>
+                    <h3>Backend and data</h3>
                     <div class="skills"><span class="skill">Python</span><span class="skill">FastAPI</span><span
                             class="skill">PostgreSQL</span><span class="skill">SQLModel</span><span
                             class="skill">Alembic</span><span class="skill">REST APIs</span><span
-                            class="skill">pytest</span><span class="skill">JavaScript</span><span
-                            class="skill">Node.js</span><span class="skill">Express.js</span><span
-                            class="skill">n8n</span><span class="skill">LLM automation</span><span
-                            class="skill">Apify</span><span class="skill">Google Workspace</span><span class="skill">Git
-                            / GitHub</span><span class="skill">Linux</span><span class="skill">Postman</span><span
-                            class="skill">Swagger / OpenAPI</span><span class="skill">Playwright</span><span
-                            class="skill">Browser DevTools</span><span class="skill">Experimental design</span><span
-                            class="skill">Technical reporting</span></div>
+                            class="skill">httpx</span><span class="skill">BeautifulSoup</span><span
+                            class="skill">JavaScript</span><span class="skill">Node.js</span><span
+                            class="skill">Express.js</span><span class="skill">Docker Compose</span><span
+                            class="skill">Linux / Ubuntu</span><span class="skill">Git / GitHub</span></div>
                 </div>
                 <div class="skills-group">
-                    <h3>Biomedical &amp; Research</h3>
+                    <h3>Automation and AI</h3>
+                    <div class="skills"><span class="skill">n8n</span><span class="skill">LLM automation</span><span
+                            class="skill">OmniRoute</span><span class="skill">OpenAI API</span><span
+                            class="skill">Google Workspace</span><span class="skill">Telegram bots</span></div>
+                </div>
+                <div class="skills-group">
+                    <h3>Testing and QA</h3>
+                    <div class="skills"><span class="skill">pytest</span><span class="skill">Postman</span><span
+                            class="skill">Swagger / OpenAPI</span><span class="skill">Playwright</span><span
+                            class="skill">Browser DevTools</span><span class="skill">Test case design</span><span
+                            class="skill">Bug reporting</span></div>
+                </div>
+                <div class="skills-group">
+                    <h3>Laboratory and biomaterials</h3>
                     <div class="skills"><span class="skill">Biomaterials research</span><span class="skill">Scaffold
                             preparation</span><span class="skill">Bacterial cellulose</span><span class="skill">Fish
                             gelatin</span><span class="skill">Electrospinning</span><span class="skill">Glutaraldehyde
@@ -1149,22 +1239,25 @@
             <section class="reveal" aria-labelledby="education-title">
                 <div class="section-heading">
                     <h2 id="education-title">Education</h2>
-                    <p>Formal study across biomedical engineering, biochemistry, and backend software engineering.</p>
+                    <p>Formal study across biomaterials engineering, biochemistry, and back-end software engineering.
+                    </p>
                 </div>
                 <div class="education-grid">
                     <article class="entry">
                         <div class="meta">October 2024 – June 2026</div>
-                        <h3>M.Sc. Biomedical Engineering</h3>
-                        <p>Smart Biomaterials and Applications<br>Politehnica University of Bucharest</p>
+                        <h3>MSc, Applied Engineering Sciences: Smart Biomaterials and Applications</h3>
+                        <p>National University of Science and Technology POLITEHNICA Bucharest (Faculty of Medical
+                            Engineering)<br>Overall 8.61/10 · Dissertation 9.25/10 · Taught in English</p>
                     </article>
                     <article class="entry">
-                        <div class="meta">2023 – 2024</div>
+                        <div class="meta">Completed August 2024</div>
                         <h3>ALX Software Engineering Programme</h3>
-                        <p>Backend Specialization</p>
+                        <p>12-month programme, Back-end specialisation</p>
                     </article>
                     <article class="entry">
-                        <div class="meta">2016 – 2021</div>
-                        <h3>B.Sc. Biochemistry</h3>
+                        <div class="meta">October 2016 – September 2021</div>
+                        <h3>BSc, Biochemistry</h3>
+                        <p>Federal University of Lafia, Nigeria<br>Taught in English</p>
                     </article>
                 </div>
             </section>
@@ -1176,7 +1269,8 @@
                 <div class="credential-grid">
                     <article class="credential">
                         <h3>ALX Software Engineering Programme</h3>
-                        <p class="credential-meta">Backend Specialization<br>2023 – 2024</p>
+                        <p class="credential-meta">12-month programme, Back-end specialisation<br>Completed August
+                            2024 · Certificate issued September 2024</p>
 
                         <div class="evidence">
                             <strong>Certificate of Completion</strong>
@@ -1190,7 +1284,8 @@
             <section class="contact reveal" id="contact" aria-labelledby="contact-title">
                 <div>
                     <h2 id="contact-title">Contact</h2>
-                    <p>For backend software, software quality, automation, or biomedical engineering conversations.</p>
+                    <p>Open to laboratory and biomaterials roles, entry-level technical support, QA and automation
+                        roles, and funded PhDs in tissue engineering. Based in Bucharest and open to relocating.</p>
                     <div class="contact-details" aria-label="Contact details">
                         <span>Bucharest, Romania</span>
                         <a href="tel:+40732598205">+40 732598205</a>
@@ -1202,7 +1297,7 @@
                         rel="noopener">LinkedIn</a><a class="button secondary" href="https://github.com/chrixsaint"
                         target="_blank" rel="noopener">GitHub</a></div>
             </section>
-            <footer><span>Christian Ocheneni Peter · Bucharest, Romania</span><span><a
+            <footer><span>Christian Ochenehi Peter · Bucharest, Romania</span><span><a
                         href="https://linkedin.com/in/christianopeter" target="_blank" rel="noopener">LinkedIn</a> · <a
                         href="https://github.com/chrixsaint" target="_blank" rel="noopener">GitHub</a></span></footer>
         </div>
@@ -1213,7 +1308,7 @@
         <div>
             <h2 id="certificate-modal-title" class="sr-only">ALX Software Engineering Programme certificate</h2>
             <img src="images/certifications/alx-software-engineering-certificate.png"
-                alt="ALX Software Engineering Programme certificate of completion for Christian Ocheneni Peter">
+                alt="ALX Software Engineering Programme certificate of completion for Christian Ochenehi Peter">
         </div>
     </div>
     <script>
